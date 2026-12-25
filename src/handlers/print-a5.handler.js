@@ -31,9 +31,12 @@ export function printA5Handler(bot) {
       const failed = await validatePrintA5Codes(orderCodes);
       if (failed.length > 0) {
         return ctx.reply(
-          `Không in được ${failed.length} mã đơn:\n${failed
-            .map((item) => `${item.code}: ${item.reason}`)
-            .join("\n")}`,
+          failed
+            .map(
+              (item) =>
+                `${item.code}:\n${JSON.stringify(item.response, null, 2)}`,
+            )
+            .join("\n\n"),
         );
       }
 
@@ -45,7 +48,10 @@ export function printA5Handler(bot) {
       });
     } catch (error) {
       console.error("Error print A5:", error);
-      await ctx.reply(`Có lỗi xảy ra: ${error.message}`);
+      if (error?.apiResponse) {
+        await ctx.reply(JSON.stringify(error.apiResponse, null, 2));
+        return;
+      }
     }
   });
 }

@@ -1,17 +1,20 @@
 import { config } from "../app.config.js";
 import { getToken } from "./token.service.js";
 
-const GEN_TOKEN_URL =
+const GEN_A5_TOKEN_URL =
   "https://nhanh-api.ghn.vn/api/lastmile/order/gen-a5-token";
 const PRINT_URL = "https://online-gateway.ghn.vn/a5/public-api/printA5";
 
 async function getPrintA5Token(orderCodes) {
   let res;
   try {
-    res = await fetch(GEN_TOKEN_URL, {
+    res = await fetch(GEN_A5_TOKEN_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Accept: "application/json",
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
         "x-warehouseid": config.gxt.warehouseId,
         authorization: await getToken(),
       },

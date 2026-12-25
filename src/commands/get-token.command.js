@@ -5,7 +5,7 @@ import { ALLOWED_USER_ID } from "../utils/constants.utils.js";
 export function getTokenCommand(bot) {
   bot.command("gettoken", async (ctx) => {
     if (ctx.from?.id !== ALLOWED_USER_ID) {
-      return ctx.reply("Bạn không có quyền sử dụng lệnh này.");
+      return;
     }
 
     try {
