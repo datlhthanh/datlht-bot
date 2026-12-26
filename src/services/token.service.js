@@ -3,9 +3,7 @@ import { config, withBearer } from "../app.config.js";
 
 const JWT_REGEX = /^(?:Bearer\s+)?([\w-]+\.([\w-]+)\.[\w-]+)$/;
 const client = new MongoClient(config.mongodb.uri);
-const tokens = client
-  .db(config.mongodb.database)
-  .collection("auth_tokens");
+const tokens = client.db(config.mongodb.database).collection("auth_tokens");
 
 let connection;
 

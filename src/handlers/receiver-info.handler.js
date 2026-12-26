@@ -31,17 +31,14 @@ export function receiverInfoHandler(bot) {
         const response = error?.apiResponse ?? {
           message: error instanceof Error ? error.message : String(error),
         };
-        await ctx.reply(
-          `${orderCode}:\n${JSON.stringify(response, null, 2)}`,
-          {
-            reply_parameters: { message_id: ctx.message.message_id },
-          },
-        );
+        await ctx.reply(`${orderCode}:\n${JSON.stringify(response, null, 2)}`, {
+          reply_parameters: { message_id: ctx.message.message_id },
+        });
         continue;
       }
 
       await ctx.reply(
-        `📦 ${orderCode}\n👤 ${receiver.name}\n📞 ${receiver.phone}`,
+        `📦 ${orderCode}\n\n👤 ${receiver.name}\n📞 ${receiver.phone}`,
         {
           reply_parameters: { message_id: ctx.message.message_id },
         },
